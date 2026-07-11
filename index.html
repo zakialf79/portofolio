@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portofolio Zaki Alfurqani — Mahasiswa Sistem Informasi Universitas Andalas, Tech Developer, Awardee Beasiswa Bakti BCA 2026.">
+    
+    <!-- Open Graph / Facebook / LinkedIn -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://zakialf79.github.io/">
+    <meta property="og:title" content="Zaki Alfurqani | Portofolio & CV">
+    <meta property="og:description" content="Mahasiswa Sistem Informasi Universitas Andalas, Tech Developer, & Awardee Beasiswa Bakti BCA 2026.">
+    <meta property="og:image" content="assets/profile.jpg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://zakialf79.github.io/">
+    <meta property="twitter:title" content="Zaki Alfurqani | Portofolio & CV">
+    <meta property="twitter:description" content="Mahasiswa Sistem Informasi Universitas Andalas, Tech Developer, & Awardee Beasiswa Bakti BCA 2026.">
+    <meta property="twitter:image" content="assets/profile.jpg">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='25' fill='url(%23grad)'/%3E%3Cdefs%3E%3ClinearGradient id='grad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%238b5cf6'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ctext y='70' x='24' font-family='Outfit, sans-serif' font-size='60' font-weight='800' fill='white'%3EZ%3C/text%3E%3C/svg%3E">
+
+    <title>Zaki Alfurqani | Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="scroll-progress" id="scroll-progress"></div>
+
+    <!-- Navbar -->
+    <header class="navbar-header">
+        <div class="container navbar-container">
+            <a href="#home" class="logo">
+                Zaki <span class="logo-accent">Alfurqani.</span>
+            </a>
+            <nav class="nav-menu" id="nav-menu">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#skills" class="nav-link">Skills</a>
+                <a href="#projects" class="nav-link">Projects</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </nav>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Theme">
+                    <i class="fa-solid fa-moon moon-icon"></i>
+                    <i class="fa-solid fa-sun sun-icon"></i>
+                </button>
+                <button class="mobile-toggle" id="mobile-toggle" aria-label="Open Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- ===== HERO ===== -->
+        <section id="home" class="hero-section">
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <span class="hero-subtitle">WELCOME TO MY PORTFOLIO</span>
+                    <h1 class="hero-title">Hi, I'm <span class="gradient-text">Zaki Alfurqani</span></h1>
+                    <h2 class="hero-dynamic"><span id="typing-text"></span><span class="cursor">|</span></h2>
+                    <p class="hero-description">
+                        Mahasiswa Sistem Informasi Universitas Andalas yang berfokus pada analisis sistem, pengembangan web, dan implementasi logika pemrograman. Berpengalaman membangun solusi digital responsif secara mandiri maupun kolaboratif dalam tim.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="#projects" class="btn btn-primary">Lihat Proyek <i class="fa-solid fa-arrow-right"></i></a>
+                        <a href="cv.html" class="btn btn-secondary" target="_blank"><i class="fa-solid fa-download"></i> Unduh CV</a>
+                    </div>
+                </div>
+                <div class="hero-image-container">
+                    <div class="hero-glow"></div>
+                    <img src="assets/profile.jpg" alt="Foto Profil Zaki Alfurqani" class="hero-img profile-photo">
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== STATS ===== -->
+        <section class="stats-section scroll-reveal">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-card card-glass">
+                        <div class="stat-icon"><i class="fa-solid fa-code"></i></div>
+                        <div class="stat-number-wrapper">
+                            <span class="stat-number" data-target="3">0</span><span class="stat-suffix">+</span>
+                        </div>
+                        <p class="stat-label">Proyek Selesai</p>
+                    </div>
+                    <div class="stat-card card-glass">
+                        <div class="stat-icon"><i class="fa-solid fa-list-check"></i></div>
+                        <div class="stat-number-wrapper">
+                            <span class="stat-number" data-target="5">0</span>
+                        </div>
+                        <p class="stat-label">Proker Dikelola</p>
+                    </div>
+                    <div class="stat-card card-glass">
+                        <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+                        <div class="stat-number-wrapper">
+                            <span class="stat-number" data-target="7">0</span>
+                        </div>
+                        <p class="stat-label">Anggota Dipimpin</p>
+                    </div>
+                    <div class="stat-card card-glass">
+                        <div class="stat-icon"><i class="fa-solid fa-award"></i></div>
+                        <div class="stat-number-wrapper">
+                            <span class="stat-number" data-target="1">0</span>
+                        </div>
+                        <p class="stat-label">Beasiswa Prestasi</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== ABOUT ===== -->
+        <section id="about" class="about-section scroll-reveal">
+            <div class="container">
+                <div class="section-header text-center">
+                    <h2 class="section-title">Tentang Saya</h2>
+                    <p class="section-subtitle">Latar belakang akademis, pengalaman organisasi, dan kontribusi nyata yang sudah saya lakukan</p>
+                </div>
+                <div class="about-grid">
+                    <div class="about-info card-glass">
+                        <h3>Profil Singkat</h3>
+                        <p>
+                            Saya menempuh studi Sistem Informasi di Universitas Andalas (NIM: 2411522015). Fokus keilmuan saya mencakup analisis sistem menggunakan framework Rational Unified Process (RUP), pengembangan web berbasis PHP & JavaScript, serta konsep data mining.
+                        </p>
+                        <p>
+                            Di luar akademik, saya aktif berorganisasi sebagai Kepala Dinas PSDM di BEM KM FTI UNAND dan merupakan penerima Beasiswa Bakti BCA 2026 yang terlibat langsung dalam proyek kontribusi sosial (CSR) untuk digitalisasi UMKM di Padang.
+                        </p>
+                        <div class="personal-details">
+                            <div class="detail-item">
+                                <span class="detail-title">Pendidikan:</span>
+                                <span class="detail-value">S1 Sistem Informasi, Universitas Andalas</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-title">NIM:</span>
+                                <span class="detail-value">2411522015</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-title">Lokasi:</span>
+                                <span class="detail-value">Padang, Sumatera Barat</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-title">Status:</span>
+                                <span class="detail-value">Terbuka untuk Magang / Kolaborasi</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="about-timeline card-glass">
+                        <h3>Organisasi & Prestasi</h3>
+                        <div class="timeline">
+                            <div class="timeline-item collapsible-timeline-item">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-date">2026 — Aktif</div>
+                                <h4 class="timeline-title">Kepala Dinas PSDM — BEM KM FTI UNAND <i class="fa-solid fa-chevron-down toggle-arrow"></i></h4>
+                                <p class="timeline-text">Memimpin 1 sekretaris dinas dan 6 anggota. Mengelola 5 program kerja tingkat fakultas: <strong>LKMM-FTI 2026, FAA, VISMUDA, EDUVIS/VISEDU, dan BAK</strong>. Saat ini 2 proker sudah berjalan sukses, 3 sisanya belum masuk timeline. Pada proker BAK, bertindak sebagai <strong>Project Manager</strong> yang mengelola lini masa serta analisis data mahasiswa berprestasi — saat ini sudah memasuki BAK III, menunggu pelaksanaan BAK IV dan V.</p>
+                                <div class="timeline-detail">
+                                    <ul class="timeline-detail-list">
+                                        <li>Memimpin koordinasi dinas mingguan bersama sekretaris & anggota dinas.</li>
+                                        <li>Mendesain kurikulum pelatihan kepemimpinan mahasiswa (LKMM-FTI 2026).</li>
+                                        <li>Melakukan analisis data prestasi & keaktifan mahasiswa untuk penentuan Bintang Aktivis Kampus.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="timeline-item collapsible-timeline-item">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-date">2026</div>
+                                <h4 class="timeline-title">Awardee Beasiswa Bakti BCA <i class="fa-solid fa-chevron-down toggle-arrow"></i></h4>
+                                <p class="timeline-text">Penerima beasiswa prestasi nasional. Terlibat aktif dalam proyek CSR digitalisasi UMKM (membangun website profil bisnis untuk produsen kerupuk kulit lokal di Padang).</p>
+                                <div class="timeline-detail">
+                                    <ul class="timeline-detail-list">
+                                        <li>Terseleksi secara nasional berdasarkan prestasi akademik & jiwa kepemimpinan.</li>
+                                        <li>Mengikuti program pelatihan soft skills & mentoring intensif oleh praktisi industri BCA.</li>
+                                        <li>Menginisiasi digitalisasi pembukuan & stok (SIGMA) bagi produsen kerupuk kulit lokal.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SKILLS ===== -->
+        <section id="skills" class="skills-section scroll-reveal">
+            <div class="container">
+                <div class="section-header text-center">
+                    <h2 class="section-title">Keahlian Utama</h2>
+                    <p class="section-subtitle">Bahasa pemrograman, framework, dan metodologi analisis yang saya kuasai</p>
+                </div>
+                <div class="skills-grid">
+                    <div class="skill-card card-glass">
+                        <div class="skill-icon"><i class="fa-brands fa-html5" style="color: #e34c26;"></i></div>
+                        <h3 class="skill-name">HTML5 & CSS3</h3>
+                        <p class="skill-desc">Struktur web semantik, CSS Grid, Flexbox, variabel kustom, dan desain responsif lintas perangkat.</p>
+                        <div class="skill-progress-bar">
+                            <div class="skill-progress" style="width: 90%;"></div>
+                        </div>
+                        <div class="skill-badges">
+                            <span>CSS Grid</span>
+                            <span>Flexbox</span>
+                            <span>Semantic HTML</span>
+                            <span>Responsive Design</span>
+                        </div>
+                    </div>
+                    <div class="skill-card card-glass">
+                        <div class="skill-icon"><i class="fa-brands fa-js" style="color: #f7df1e;"></i></div>
+                        <h3 class="skill-name">JavaScript</h3>
+                        <p class="skill-desc">Manipulasi DOM, Fetch API, event handling, dan interaktivitas sisi klien untuk aplikasi web dinamis.</p>
+                        <div class="skill-progress-bar">
+                            <div class="skill-progress" style="width: 80%;"></div>
+                        </div>
+                        <div class="skill-badges">
+                            <span>ES6+</span>
+                            <span>DOM Manipulation</span>
+                            <span>Fetch API</span>
+                            <span>JSON</span>
+                        </div>
+                    </div>
+                    <div class="skill-card card-glass">
+                        <div class="skill-icon"><i class="fa-brands fa-php" style="color: #777bb4;"></i></div>
+                        <h3 class="skill-name">PHP</h3>
+                        <p class="skill-desc">Backend MVC, routing, session management, autentikasi multi-role, serta integrasi MySQL menggunakan PDO.</p>
+                        <div class="skill-progress-bar">
+                            <div class="skill-progress" style="width: 75%;"></div>
+                        </div>
+                        <div class="skill-badges">
+                            <span>MVC Architecture</span>
+                            <span>PDO MySQL</span>
+                            <span>Multi-Role Auth</span>
+                            <span>Session Management</span>
+                        </div>
+                    </div>
+                    <div class="skill-card card-glass">
+                        <div class="skill-icon"><i class="fa-brands fa-java" style="color: #e76f51;"></i></div>
+                        <h3 class="skill-name">Java (Greenfoot)</h3>
+                        <p class="skill-desc">Pemrograman terstruktur Java dalam environment Greenfoot untuk simulasi dan pengembangan game 2D.</p>
+                        <div class="skill-progress-bar">
+                            <div class="skill-progress" style="width: 70%;"></div>
+                        </div>
+                        <div class="skill-badges">
+                            <span>Greenfoot IDE</span>
+                            <span>Game Actor Physics</span>
+                            <span>2D Collision</span>
+                            <span>State Management</span>
+                        </div>
+                    </div>
+                    <div class="skill-card card-glass">
+                        <div class="skill-icon"><i class="fa-solid fa-cubes" style="color: #4ea8de;"></i></div>
+                        <h3 class="skill-name">OOP</h3>
+                        <p class="skill-desc">Penerapan pilar Object-Oriented Programming: inheritance, encapsulation, dan polymorphism pada proyek nyata.</p>
+                        <div class="skill-progress-bar">
+                            <div class="skill-progress" style="width: 80%;"></div>
+                        </div>
+                        <div class="skill-badges">
+                            <span>Inheritance</span>
+                            <span>Encapsulation</span>
+                            <span>Polymorphism</span>
+                            <span>Abstraction</span>
+                        </div>
+                    </div>
+                    <div class="skill-card card-glass">
+                        <div class="skill-icon"><i class="fa-solid fa-diagram-project" style="color: #10b981;"></i></div>
+                        <h3 class="skill-name">System Analysis (RUP)</h3>
+                        <p class="skill-desc">Pemodelan kebutuhan sistem menggunakan use case diagram, activity diagram, dan metode Rational Unified Process.</p>
+                        <div class="skill-progress-bar">
+                            <div class="skill-progress" style="width: 75%;"></div>
+                        </div>
+                        <div class="skill-badges">
+                            <span>Rational Unified Process</span>
+                            <span>Use Case Modeling</span>
+                            <span>Activity Diagrams</span>
+                            <span>SDLC Concepts</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== PROJECTS ===== -->
+        <section id="projects" class="projects-section scroll-reveal">
+            <div class="container">
+                <div class="section-header text-center">
+                    <h2 class="section-title">Portofolio Proyek</h2>
+                    <p class="section-subtitle">Proyek nyata yang sudah saya kerjakan — dengan tantangan teknis dan solusi konkret</p>
+                </div>
+                <div class="project-filters">
+                    <button class="filter-btn active" data-filter="all">Semua</button>
+                    <button class="filter-btn" data-filter="web">Web Dev</button>
+                    <button class="filter-btn" data-filter="java">Java / Game</button>
+                </div>
+                <div class="projects-grid">
+                    <!-- Project 1: SIGMA -->
+                    <div class="project-card card-glass" data-category="web" 
+                         data-project-id="sigma"
+                         data-title="SIGMA — Sistem Integrasi Gudang & Manajemen Arus Kas"
+                         data-cat="Solo Project | Bakti BCA CSR"
+                         data-img="assets/sigma.png"
+                         data-desc="Aplikasi pencatatan keuangan & stok gudang UMKM kerupuk kulit di Padang. Menyediakan dashboard saldo real-time, manajemen stok gudang (kulit mentah, minyak goreng, gas), serta analisis statistik dan arsip laporan yang bisa diunduh."
+                         data-challenge="Pemilik usaha sebelumnya mencatat transaksi secara manual di buku, sering terjadi selisih saldo dan kehilangan data histori. Perlu membangun sistem yang sangat sederhana agar mudah digunakan pengguna non-teknis."
+                         data-solution="Merancang antarmuka tombol besar berwarna (Uang Masuk / Uang Keluar) agar intuitif, mengimplementasikan penghitungan saldo otomatis secara real-time, serta fitur tutup buku harian dan pencarian tabel arus kas."
+                         data-features="Dashboard Saldo Real-Time,Manajemen Inventaris Bahan Baku,Input Catatan Arus Keuangan (Masuk/Keluar),Grafik Analisis & Laporan Bulanan,Fitur Tutup Buku Harian & Cetak Laporan PDF"
+                         data-github="https://github.com/zakialf79/SIGMA"
+                         data-demo="restricted"
+                         data-tags="PHP,JavaScript,MySQL,Railway Deploy">
+                        <div class="project-img-wrapper">
+                            <div class="project-overlay">
+                                <span class="project-view-btn">Lihat Detail & Studi Kasus &nbsp;<i class="fa-solid fa-expand"></i></span>
+                            </div>
+                            <img src="assets/sigma.png" alt="SIGMA App Dashboard" class="project-real-img">
+                        </div>
+                        <div class="project-info">
+                            <span class="project-category">Solo Project | Bakti BCA CSR</span>
+                            <h3 class="project-title">SIGMA — Sistem Integrasi Gudang</h3>
+                            <p class="project-desc-short">Aplikasi pencatatan keuangan & stok gudang UMKM kerupuk kulit di Padang dengan dashboard saldo real-time.</p>
+                            <div class="project-tags">
+                                <span>PHP</span>
+                                <span>JavaScript</span>
+                                <span>MySQL</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 2: Pixel Rider -->
+                    <div class="project-card card-glass" data-category="java"
+                         data-project-id="pixel-rider"
+                         data-title="Pixel Rider — 2D Adventure Game"
+                         data-cat="Collaborative | Tugas Besar PBO"
+                         data-img="assets/pixelrider.jpg"
+                         data-desc="Game petualangan 2D bertema hutan mistis yang dikerjakan bersama Naufal Baihaqi dan Hasyfi Zharfan untuk tugas besar mata kuliah Pemrograman Berbasis Objek. Dikembangkan di environment Greenfoot."
+                         data-challenge="Mengatur collision detection antar objek game yang bervariasi ukurannya, serta menjaga performa agar tetap smooth saat banyak aktor di layar secara bersamaan."
+                         data-solution="Menerapkan inheritance untuk mendefinisikan base class aktor dengan method collision yang dioverride oleh setiap sub-class. Menggunakan state management terstruktur untuk mengontrol transisi antar level dan menu (main menu, credit, gameplay)."
+                         data-features="Sistem Pergerakan Karakter Berbasis Fisika,Pewarisan Class Aktor Modular,Collision Detection Akurat (Rintangan/Musuh),State Management untuk Transisi Level,Desain Sprite Animasi Pixel Art"
+                         data-github="https://github.com/hasyfi12/gamepixelrider"
+                         data-demo="none"
+                         data-tags="Java,Greenfoot,OOP,Inheritance">
+                        <div class="project-img-wrapper">
+                            <div class="project-overlay">
+                                <span class="project-view-btn">Lihat Detail & Studi Kasus &nbsp;<i class="fa-solid fa-expand"></i></span>
+                            </div>
+                            <img src="assets/pixelrider.jpg" alt="Pixel Rider Game" class="project-real-img">
+                        </div>
+                        <div class="project-info">
+                            <span class="project-category">Collaborative | Tugas Besar PBO</span>
+                            <h3 class="project-title">Pixel Rider — 2D Game</h3>
+                            <p class="project-desc-short">Game petualangan 2D bertema hutan mistis menggunakan Java Greenfoot dengan konsep OOP modular.</p>
+                            <div class="project-tags">
+                                <span>Java</span>
+                                <span>Greenfoot</span>
+                                <span>OOP</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 3: Facultyware -->
+                    <div class="project-card card-glass" data-category="web"
+                         data-project-id="facultyware"
+                         data-title="Facultyware — Sistem Perjalanan Dinas"
+                         data-cat="Collaborative | Tugas Akhir Praktikum"
+                         data-img="assets/facultyware.png"
+                         data-desc="Aplikasi web untuk mengelola birokrasi perjalanan dinas di tingkat fakultas. Mendukung dashboard pimpinan, sistem approval berjenjang, tracking klaim reimburse, serta laporan perjalanan dinas yang sudah selesai."
+                         data-challenge="Menangani alur approval multi-level (pengajuan → persetujuan pimpinan → reimburse) dengan status yang harus sinkron di semua role sekaligus, agar tidak terjadi duplikasi data atau approval ganda."
+                         data-solution="Memisahkan akses berdasarkan role (dosen/pegawai, pimpinan) menggunakan session-based auth. Membuat status tracker terpusat di database sehingga setiap perubahan status otomatis tercermin di semua dashboard terkait secara real-time."
+                         data-features="Multi-Role Authentication (Pegawai & Pimpinan),Formulir Pengajuan Dinas Digital,Sistem Approval Berjenjang,Manajemen Anggaran & Reimbursement,Riwayat Dinas Terpusat"
+                         data-github="https://github.com/vanesgociardi/facultywareB5"
+                         data-demo="https://facultywareb5-production.up.railway.app"
+                         data-tags="PHP,JavaScript,MySQL,Multi-Role Auth">
+                        <div class="project-img-wrapper">
+                            <div class="project-overlay">
+                                <span class="project-view-btn">Lihat Detail & Studi Kasus &nbsp;<i class="fa-solid fa-expand"></i></span>
+                            </div>
+                            <img src="assets/facultyware.png" alt="Facultyware Dashboard" class="project-real-img">
+                        </div>
+                        <div class="project-info">
+                            <span class="project-category">Collaborative | Tugas Akhir Praktikum</span>
+                            <h3 class="project-title">Facultyware — Perjalanan Dinas</h3>
+                            <p class="project-desc-short">Sistem informasi manajemen operasional dan birokrasi perjalanan dinas fakultas dengan alur persetujuan berjenjang.</p>
+                            <div class="project-tags">
+                                <span>PHP</span>
+                                <span>JavaScript</span>
+                                <span>MySQL</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Project Detail Modal -->
+        <div class="project-modal" id="project-modal" aria-hidden="true">
+            <div class="modal-overlay" id="modal-overlay"></div>
+            <div class="modal-content card-glass">
+                <button class="modal-close" id="modal-close" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
+                <div class="modal-grid">
+                    <div class="modal-image-sec">
+                        <img src="" alt="" id="modal-img">
+                    </div>
+                    <div class="modal-info-sec">
+                        <span class="modal-category" id="modal-category"></span>
+                        <h3 class="modal-title" id="modal-title"></h3>
+                        <div class="modal-tags" id="modal-tags"></div>
+                        <p class="modal-desc" id="modal-desc"></p>
+                        
+                        <div class="modal-details-box">
+                            <div class="modal-detail-item">
+                                <strong><i class="fa-solid fa-triangle-exclamation"></i> Tantangan Teknis:</strong>
+                                <p id="modal-challenge"></p>
+                            </div>
+                            <div class="modal-detail-item">
+                                <strong><i class="fa-solid fa-circle-check"></i> Solusi Implementasi:</strong>
+                                <p id="modal-solution"></p>
+                            </div>
+                            <div class="modal-detail-item">
+                                <strong><i class="fa-solid fa-list-check"></i> Fitur Utama:</strong>
+                                <ul id="modal-features"></ul>
+                            </div>
+                        </div>
+                        
+                        <div class="modal-buttons" id="modal-buttons"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== CONTACT ===== -->
+        <section id="contact" class="contact-section scroll-reveal">
+            <div class="container">
+                <div class="section-header text-center">
+                    <h2 class="section-title">Hubungi Saya</h2>
+                    <p class="section-subtitle">Tertarik berkolaborasi atau ingin berdiskusi? Silakan kirim pesan!</p>
+                </div>
+                <div class="contact-grid">
+                    <div class="contact-card card-glass">
+                        <h3>Saluran Komunikasi</h3>
+                        <p class="contact-intro">Hubungi saya melalui media sosial atau kontak berikut:</p>
+                        <div class="contact-info-list">
+                            <div class="contact-info-item">
+                                <div class="contact-info-icon"><i class="fa-solid fa-envelope"></i></div>
+                                <div>
+                                    <h4>Email</h4>
+                                    <p>zakialfurqani55@gmail.com</p>
+                                </div>
+                            </div>
+                            <div class="contact-info-item">
+                                <div class="contact-info-icon"><i class="fa-solid fa-location-dot"></i></div>
+                                <div>
+                                    <h4>Domisili</h4>
+                                    <p>Padang, Sumatera Barat</p>
+                                </div>
+                            </div>
+                            <div class="contact-info-item">
+                                <div class="contact-info-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                                <div>
+                                    <h4>Universitas</h4>
+                                    <p>Universitas Andalas (UNAND)</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="social-links">
+                            <a href="https://github.com/zakialf79" aria-label="GitHub" target="_blank"><i class="fa-brands fa-github"></i></a>
+                            <a href="https://linkedin.com/in/zaki-alfurqani" aria-label="LinkedIn" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
+                            <a href="https://instagram.com/zakifurqan_" aria-label="Instagram" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                        </div>
+                    </div>
+                    <div class="contact-form-container card-glass">
+                        <form id="contact-form" autocomplete="off">
+                            <div class="form-group">
+                                <input type="text" id="name" name="name" required placeholder=" ">
+                                <label for="name">Nama Lengkap</label>
+                                <span class="error-msg" id="name-error">Nama tidak boleh kosong</span>
+                            </div>
+                            <div class="form-group">
+                                <input type="email" id="email" name="email" required placeholder=" ">
+                                <label for="email">Alamat Email</label>
+                                <span class="error-msg" id="email-error">Masukkan format email yang valid</span>
+                            </div>
+                            <div class="form-group">
+                                <textarea id="message" name="message" rows="5" required placeholder=" "></textarea>
+                                <label for="message">Pesan Anda</label>
+                                <span class="error-msg" id="message-error">Pesan tidak boleh kosong</span>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-submit">
+                                Kirim Pesan &nbsp;<i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container text-center">
+            <p>&copy; 2026 Zaki Alfurqani. All rights reserved.</p>
+            <p class="footer-subtext">Dirancang dengan ❤️ menggunakan Vanilla HTML, CSS, dan JS.</p>
+        </div>
+    </footer>
+
+    <div id="toast-container" class="toast-container"></div>
+    <button class="back-to-top" id="back-to-top" aria-label="Kembali ke atas">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+    <script src="app.js"></script>
+</body>
+</html>
