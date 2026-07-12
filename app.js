@@ -15,10 +15,10 @@ document.addEventListener('DOMContentLoaded', () => {
     themeToggleBtn.addEventListener('click', () => {
         const currentTheme = htmlElement.getAttribute('data-theme');
         const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-        
+
         htmlElement.setAttribute('data-theme', newTheme);
         localStorage.setItem('theme', newTheme);
-        
+
         showToast(newTheme === 'dark' ? 'Mode Gelap diaktifkan' : 'Mode Terang diaktifkan');
     });
 
@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     mobileToggle.addEventListener('click', () => {
         navMenu.classList.toggle('open');
-        
+
         // Toggle Icon between Bars and Times (X)
         if (navMenu.classList.contains('open')) {
             mobileMenuIcon.className = 'fa-solid fa-xmark';
@@ -59,7 +59,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function typeEffect() {
         const currentWord = words[wordIndex];
-        
+
         if (isDeleting) {
             typingText.textContent = currentWord.substring(0, charIndex - 1);
             charIndex--;
@@ -227,14 +227,14 @@ document.addEventListener('DOMContentLoaded', () => {
             if (isValid) {
                 const submitBtn = contactForm.querySelector('.btn-submit');
                 const originalText = submitBtn.innerHTML;
-                
+
                 submitBtn.disabled = true;
                 submitBtn.innerHTML = 'Mengirim... <i class="fa-solid fa-spinner fa-spin"></i>';
 
                 // AJAX submission to FormSubmit API
                 fetch("https://formsubmit.co/ajax/zakialfurqani55@gmail.com", {
                     method: "POST",
-                    headers: { 
+                    headers: {
                         'Content-Type': 'application/json',
                         'Accept': 'application/json'
                     },
@@ -244,25 +244,25 @@ document.addEventListener('DOMContentLoaded', () => {
                         Pesan: messageInput.value
                     })
                 })
-                .then(response => response.json())
-                .then(data => {
-                    if (data.success === "true" || data.success === true) {
-                        showToast('Pesan berhasil terkirim! Terima kasih.');
-                        contactForm.reset();
-                        document.querySelectorAll('.form-group').forEach(grp => {
-                            grp.classList.remove('invalid');
-                        });
-                    } else {
-                        showToast('Gagal mengirim pesan. Silakan coba lagi.');
-                    }
-                })
-                .catch(error => {
-                    showToast('Terjadi kesalahan koneksi. Silakan coba lagi.');
-                })
-                .finally(() => {
-                    submitBtn.disabled = false;
-                    submitBtn.innerHTML = originalText;
-                });
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success === "true" || data.success === true) {
+                            showToast('Pesan berhasil terkirim! Terima kasih.');
+                            contactForm.reset();
+                            document.querySelectorAll('.form-group').forEach(grp => {
+                                grp.classList.remove('invalid');
+                            });
+                        } else {
+                            showToast('Gagal mengirim pesan. Silakan coba lagi.');
+                        }
+                    })
+                    .catch(error => {
+                        showToast('Terjadi kesalahan koneksi. Silakan coba lagi.');
+                    })
+                    .finally(() => {
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = originalText;
+                    });
             }
         });
 
@@ -294,7 +294,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const toast = document.createElement('div');
         toast.className = 'toast toast-success';
         toast.innerHTML = `<i class="fa-solid fa-circle-check"></i> <span>${message}</span>`;
-        
+
         toastContainer.appendChild(toast);
 
         // Animate slide-in
@@ -371,7 +371,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // Render Action Buttons
             modalButtons.innerHTML = '';
-            
+
             // GitHub Button
             if (github && github !== 'none') {
                 const githubBtn = document.createElement('a');
@@ -428,10 +428,10 @@ document.addEventListener('DOMContentLoaded', () => {
         item.addEventListener('click', (e) => {
             if (e.target.closest('a')) return;
             const isActive = item.classList.contains('active');
-            
+
             // Toggle accordion behavior: close others
             timelineItems.forEach(other => other.classList.remove('active'));
-            
+
             if (!isActive) {
                 item.classList.add('active');
             }
@@ -441,33 +441,33 @@ document.addEventListener('DOMContentLoaded', () => {
     /* --- 10. STATS COUNTER COUNT-UP ANIMATION --- */
     const statsSection = document.querySelector('.stats-section');
     const statNumbers = document.querySelectorAll('.stat-number');
-    
+
     if (statsSection && statNumbers.length > 0) {
         const countUp = (element) => {
             const target = parseInt(element.getAttribute('data-target'), 10);
             const duration = 1200; // milliseconds
             const startTime = performance.now();
-            
+
             const updateCount = (currentTime) => {
                 const elapsed = currentTime - startTime;
                 const progress = Math.min(elapsed / duration, 1);
-                
+
                 // Ease out cubic
                 const easeProgress = 1 - Math.pow(1 - progress, 3);
-                
+
                 const currentValue = Math.floor(easeProgress * target);
                 element.textContent = currentValue;
-                
+
                 if (progress < 1) {
                     requestAnimationFrame(updateCount);
                 } else {
                     element.textContent = target;
                 }
             };
-            
+
             requestAnimationFrame(updateCount);
         };
-        
+
         const statsObserver = new IntersectionObserver((entries, observer) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
@@ -476,7 +476,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             });
         }, { threshold: 0.2 });
-        
+
         statsObserver.observe(statsSection);
     }
 });
