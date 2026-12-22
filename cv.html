@@ -14,24 +14,35 @@
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml"
-        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='25' fill='url(%23grad)'/%3E%3Cdefs%3E%3ClinearGradient id='grad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%238b5cf6'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ctext y='70' x='24' font-family='Outfit, sans-serif' font-size='60' font-weight='800' fill='white'%3EZ%3C/text%3E%3C/svg%3E">
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='4' fill='%23141413'/%3E%3Ctext y='68' x='28' font-family='monospace' font-size='58' font-weight='700' fill='%23F9F9F8'%3EZ%3C/text%3E%3C/svg%3E">
 
     <title>CV — Zaki Alfurqani</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
+        :root {
+            --bg-primary: #F9F9F8;
+            --bg-surface: #FFFFFF;
+            --bg-hover: #F0F0EE;
+            --text-primary: #141413;
+            --text-secondary: #57534E;
+            --border-hairline: #E2E2DF;
+            --accent: #1D4ED8;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+        }
+
         @media print {
             body {
                 -webkit-print-color-adjust: exact;
                 print-color-adjust: exact;
-                background: #fff;
+                background: #FFFFFF;
             }
 
             .cv-page {
-                box-shadow: none !important;
+                border: none !important;
                 margin: 0 !important;
                 width: 100% !important;
                 max-width: 100% !important;
@@ -45,11 +56,7 @@
                 content: none !important;
             }
 
-            .cv-section {
-                page-break-inside: avoid;
-                break-inside: avoid;
-            }
-
+            .cv-section,
             .cv-item {
                 page-break-inside: avoid;
                 break-inside: avoid;
@@ -58,7 +65,7 @@
 
         @page {
             size: A4;
-            margin: 10mm 15mm;
+            margin: 10mm 14mm;
         }
 
         *,
@@ -70,232 +77,228 @@
         }
 
         body {
-            font-family: 'Outfit', sans-serif;
-            background: #f9fafb;
-            color: #1f2937;
+            font-family: var(--font-sans);
+            background: var(--bg-primary);
+            color: var(--text-primary);
             line-height: 1.6;
+            padding-bottom: 3rem;
+        }
+
+        .print-bar {
+            max-width: 820px;
+            margin: 1.5rem auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 0.5rem;
+        }
+
+        .back-home-btn,
+        .print-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.55rem 1.1rem;
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            font-weight: 500;
+            border-radius: 2px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color 100ms ease, border-color 100ms ease, color 100ms ease;
+        }
+
+        .back-home-btn {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            color: var(--text-primary);
+        }
+
+        .back-home-btn:hover {
+            background: var(--bg-hover);
+            border-color: var(--text-primary);
+        }
+
+        .print-btn {
+            background: var(--text-primary);
+            color: var(--bg-primary);
+            border: 1px solid var(--text-primary);
+        }
+
+        .print-btn:hover {
+            background: var(--accent);
+            border-color: var(--accent);
         }
 
         .cv-page {
-            max-width: 800px;
+            max-width: 820px;
             margin: 0 auto;
-            background: #fff;
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.08);
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
         }
 
-        /* Header */
+        /* Header (Swiss Editorial) */
         .cv-header {
-            background: linear-gradient(135deg, #1e1b4b, #312e81);
-            color: #fff;
-            padding: 3rem 3rem 2.5rem;
+            padding: 2.5rem 3rem;
+            border-bottom: 1px solid var(--text-primary);
             display: flex;
             align-items: center;
-            gap: 2.5rem;
+            gap: 2rem;
+            background: var(--bg-primary);
         }
 
         .cv-photo {
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
+            width: 96px;
+            height: 112px;
+            border-radius: 2px;
             object-fit: cover;
             object-position: top;
-            border: 3px solid rgba(255, 255, 255, 0.3);
+            border: 1px solid var(--border-hairline);
             flex-shrink: 0;
         }
 
         .cv-header-text h1 {
-            font-size: 2rem;
-            font-weight: 800;
-            margin-bottom: 0.3rem;
+            font-size: 1.85rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            margin-bottom: 0.2rem;
         }
 
         .cv-header-text .subtitle {
-            font-size: 1.1rem;
-            font-weight: 400;
-            opacity: 0.85;
-            margin-bottom: 1rem;
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.85rem;
         }
 
         .cv-contact-row {
             display: flex;
             flex-wrap: wrap;
-            gap: 1.2rem;
-            font-size: 0.85rem;
-            opacity: 0.9;
-        }
-
-        .cv-contact-row span {
-            display: flex;
-            align-items: center;
-            gap: 0.4rem;
+            gap: 0.5rem 1.25rem;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--text-secondary);
         }
 
         .cv-contact-row a {
-            color: #c4b5fd;
+            color: var(--accent);
             text-decoration: none;
+        }
+
+        .cv-contact-row a:hover {
+            text-decoration: underline;
         }
 
         /* Body */
         .cv-body {
-            padding: 2.5rem 3rem;
+            padding: 2.25rem 3rem;
         }
 
         .cv-section {
             margin-bottom: 2rem;
         }
 
+        .cv-section:last-child {
+            margin-bottom: 0;
+        }
+
         .cv-section-title {
-            font-size: 1.1rem;
-            font-weight: 700;
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: 2px;
-            color: #4338ca;
-            border-bottom: 2px solid #e5e7eb;
-            padding-bottom: 0.5rem;
-            margin-bottom: 1.2rem;
+            letter-spacing: 0.08em;
+            color: var(--text-primary);
+            border-bottom: 1px solid var(--border-hairline);
+            padding-bottom: 0.45rem;
+            margin-bottom: 1rem;
         }
 
         .cv-item {
-            margin-bottom: 1.3rem;
+            margin-bottom: 1.15rem;
+        }
+
+        .cv-item:last-child {
+            margin-bottom: 0;
         }
 
         .cv-item-header {
             display: flex;
             justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 0.3rem;
+            align-items: baseline;
+            margin-bottom: 0.2rem;
+            gap: 1rem;
         }
 
         .cv-item-title {
-            font-size: 1rem;
+            font-size: 0.975rem;
             font-weight: 600;
+            color: var(--text-primary);
         }
 
         .cv-item-date {
-            font-size: 0.8rem;
-            color: #6b7280;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--text-secondary);
             white-space: nowrap;
-            margin-left: 1rem;
         }
 
         .cv-item-subtitle {
-            font-size: 0.85rem;
-            color: #7c3aed;
-            font-weight: 500;
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            color: var(--accent);
             margin-bottom: 0.3rem;
         }
 
         .cv-item-desc {
-            font-size: 0.88rem;
-            color: #4b5563;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
         }
 
         .cv-item-desc ul {
-            padding-left: 1.2rem;
+            padding-left: 1.15rem;
+            margin-top: 0.25rem;
         }
 
         .cv-item-desc li {
-            margin-bottom: 0.2rem;
+            margin-bottom: 0.25rem;
         }
 
         /* Skills Grid */
         .cv-skills-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 0.5rem 2rem;
+            border-top: 1px solid var(--border-hairline);
+            border-left: 1px solid var(--border-hairline);
         }
 
         .cv-skill-item {
-            font-size: 0.9rem;
-            color: #374151;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .cv-skill-dot {
-            width: 6px;
-            height: 6px;
-            background: #7c3aed;
-            border-radius: 50%;
-            flex-shrink: 0;
-        }
-
-        /* Print button */
-        .print-bar {
-            max-width: 800px;
-            margin: 1.5rem auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0 1rem;
-        }
-
-        .back-home-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.7rem 1.5rem;
-            background: #fff;
-            border: 1px solid #e5e7eb;
-            color: #4b5563;
-            border-radius: 50px;
-            font-family: 'Outfit', sans-serif;
-            font-size: 0.9rem;
-            font-weight: 600;
-            text-decoration: none;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .back-home-btn:hover {
-            background: #f3f4f6;
-            color: #1f2937;
-            transform: translateY(-2px);
-        }
-
-        .print-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.7rem 2rem;
-            background: linear-gradient(135deg, #7c3aed, #06b6d4);
-            color: #fff;
-            border: none;
-            border-radius: 50px;
-            font-family: 'Outfit', sans-serif;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-
-        .print-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(124, 58, 237, 0.3);
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: var(--text-primary);
+            padding: 0.55rem 0.75rem;
+            border-right: 1px solid var(--border-hairline);
+            border-bottom: 1px solid var(--border-hairline);
         }
 
         @media (max-width: 640px) {
             .print-bar {
                 flex-direction: column;
-                gap: 1rem;
+                gap: 0.75rem;
                 align-items: stretch;
+                padding: 0 1rem;
             }
 
             .back-home-btn,
             .print-btn {
-                width: 100%;
                 justify-content: center;
             }
 
             .cv-header {
                 flex-direction: column;
-                text-align: center;
-                padding: 2rem 1.5rem;
-            }
-
-            .cv-contact-row {
-                justify-content: center;
+                align-items: flex-start;
+                padding: 1.75rem 1.5rem;
             }
 
             .cv-body {
@@ -308,10 +311,7 @@
 
             .cv-item-header {
                 flex-direction: column;
-            }
-
-            .cv-item-date {
-                margin-left: 0;
+                gap: 0.15rem;
             }
         }
     </style>
@@ -320,8 +320,8 @@
 <body>
 
     <div class="print-bar no-print">
-        <a href="index.html" class="back-home-btn"><i class="fa-solid fa-arrow-left"></i> Kembali ke Portofolio</a>
-        <button class="print-btn" onclick="window.print()"><i class="fa-solid fa-print"></i> Cetak / Simpan PDF</button>
+        <a href="index.html" class="back-home-btn">&larr; Kembali ke Portofolio</a>
+        <button class="print-btn" onclick="window.print()">Cetak / Simpan PDF</button>
     </div>
 
     <div class="cv-page">
@@ -331,16 +331,13 @@
             <img src="assets/profile.jpg" alt="Zaki Alfurqani" class="cv-photo">
             <div class="cv-header-text">
                 <h1>Zaki Alfurqani</h1>
-                <p class="subtitle">Information Systems Student & Tech Developer</p>
+                <p class="subtitle">Information Systems Student &amp; Tech Developer</p>
                 <div class="cv-contact-row">
-                    <span><i class="fa-solid fa-envelope"></i> zakialfurqani55@gmail.com</span>
-                    <span><i class="fa-solid fa-location-dot"></i> Padang, Sumbar</span>
-                    <span><i class="fa-brands fa-github"></i> <a href="https://github.com/zakialf79"
-                            target="_blank">zakialf79</a></span>
-                    <span><i class="fa-brands fa-linkedin"></i> <a href="https://linkedin.com/in/zaki-alfurqani"
-                            target="_blank">zaki-alfurqani</a></span>
-                    <span><i class="fa-brands fa-instagram"></i> <a href="https://instagram.com/zakifurqan_"
-                            target="_blank">zakifurqan_</a></span>
+                    <span>zakialfurqani55@gmail.com</span>
+                    <span>Padang, Sumbar</span>
+                    <span>GitHub: <a href="https://github.com/zakialf79" target="_blank">zakialf79</a></span>
+                    <span>LinkedIn: <a href="https://linkedin.com/in/zaki-alfurqani" target="_blank">zaki-alfurqani</a></span>
+                    <span>IG: <a href="https://instagram.com/zakifurqan_" target="_blank">zakifurqan_</a></span>
                 </div>
             </div>
         </div>
@@ -350,7 +347,7 @@
 
             <!-- Profil -->
             <div class="cv-section">
-                <h2 class="cv-section-title">Profil</h2>
+                <h2 class="cv-section-title">01 / Profil</h2>
                 <p class="cv-item-desc">
                     Mahasiswa Sistem Informasi Universitas Andalas (NIM 2411522015) yang berfokus pada analisis sistem,
                     pengembangan web, dan implementasi logika pemrograman. Berpengalaman membangun solusi digital
@@ -361,7 +358,7 @@
 
             <!-- Pendidikan -->
             <div class="cv-section">
-                <h2 class="cv-section-title">Pendidikan</h2>
+                <h2 class="cv-section-title">02 / Pendidikan</h2>
                 <div class="cv-item">
                     <div class="cv-item-header">
                         <span class="cv-item-title">Universitas Andalas</span>
@@ -375,41 +372,82 @@
 
             <!-- Pengalaman Organisasi -->
             <div class="cv-section">
-                <h2 class="cv-section-title">Pengalaman Organisasi</h2>
+                <h2 class="cv-section-title">03 / Pengalaman Organisasi</h2>
 
                 <div class="cv-item">
                     <div class="cv-item-header">
                         <span class="cv-item-title">Kepala Dinas PSDM — BEM KM FTI UNAND</span>
                         <span class="cv-item-date">2026 — Aktif</span>
                     </div>
-                    <p class="cv-item-desc">
-                    <ul>
-                        <li>Memimpin 1 sekretaris dinas dan 6 anggota dalam departemen Pengembangan Sumber Daya
-                            Mahasiswa.</li>
-                        <li>Mengelola 5 program kerja tingkat fakultas: LKMM-FTI 2026, FAA, VISMUDA, EDUVIS/VISEDU, dan
-                            BAK.</li>
-                        <li>2 proker sudah berjalan sukses; 3 proker lainnya belum masuk timeline.</li>
-                        <li>Menjabat sebagai <strong>Project Manager</strong> pada proker BAK (Bintang Aktivis Kampus) —
-                            mengelola lini masa dan analisis data mahasiswa berprestasi. Saat ini sudah memasuki BAK
-                            III, menunggu BAK IV dan V.</li>
-                    </ul>
-                    </p>
+                    <div class="cv-item-desc">
+                        <ul>
+                            <li>Memimpin 1 sekretaris dinas dan 6 anggota dalam departemen Pengembangan Sumber Daya
+                                Mahasiswa.</li>
+                            <li>Mengelola 5 program kerja tingkat fakultas: LKMM-FTI 2026, FAA, VISMUDA, EDUVIS/VISEDU, dan
+                                BAK.</li>
+                            <li>2 proker sudah berjalan sukses; 3 proker lainnya belum masuk timeline.</li>
+                            <li>Menjabat sebagai <strong>Project Manager</strong> pada proker BAK (Bintang Aktivis Kampus) —
+                                mengelola lini masa dan analisis data mahasiswa berprestasi. Saat ini sudah memasuki BAK
+                                III, menunggu BAK IV dan V.</li>
+                        </ul>
+                    </div>
                 </div>
             </div>
 
             <!-- Proyek -->
             <div class="cv-section">
-                <h2 class="cv-section-title">Proyek</h2>
+                <h2 class="cv-section-title">04 / Proyek</h2>
 
                 <div class="cv-item">
                     <div class="cv-item-header">
-                        <span class="cv-item-title">SIGMA — Sistem Integrasi Gudang & Manajemen Arus Kas</span>
+                        <span class="cv-item-title">SIGMA — Sistem Integrasi Gudang &amp; Manajemen Arus Kas</span>
                         <span class="cv-item-date">2026</span>
                     </div>
                     <p class="cv-item-subtitle">Solo Project | Bakti BCA CSR — PHP, JavaScript, MySQL</p>
                     <p class="cv-item-desc">Membangun aplikasi pencatatan keuangan UMKM kerupuk kulit di Padang. Fitur:
                         dashboard saldo real-time, manajemen stok gudang bahan baku, pencatatan transaksi masuk/keluar,
                         analisis statistik, dan arsip laporan yang dapat diunduh. Deploy ke Railway.</p>
+                </div>
+
+                <div class="cv-item">
+                    <div class="cv-item-header">
+                        <span class="cv-item-title">ASPAL — Aplikasi Survei Pelaporan Akses Lalu-lintas</span>
+                        <span class="cv-item-date">2026</span>
+                    </div>
+                    <p class="cv-item-subtitle">Collaborative | Flutter, Dart, FastAPI, SQLite, MySQL, FCM</p>
+                    <p class="cv-item-desc">Aplikasi Flutter Android offline-first untuk mencatat kerusakan infrastruktur
+                        jalan dengan penyimpanan lokal SQLite, foto &amp; GPS/EXIF + OpenStreetMap, sinkronisasi
+                        latar belakang WorkManager, dan notifikasi tindak lanjut otomatis via FCM.</p>
+                </div>
+
+                <div class="cv-item">
+                    <div class="cv-item-header">
+                        <span class="cv-item-title">SIGI-AI — Skrining Gigi Anak Berbasis Kecerdasan Buatan</span>
+                        <span class="cv-item-date">2026</span>
+                    </div>
+                    <p class="cv-item-subtitle">Inovasi Produk Digital | JavaScript, PWA, Python (YOLOv8)</p>
+                    <p class="cv-item-desc">Prototipe aplikasi PWA berbasis Computer Vision (YOLOv8) untuk skrining awal
+                        kesehatan rongga mulut dan deteksi dini karies gigi anak bagi orang tua serta kader Posyandu.</p>
+                </div>
+
+                <div class="cv-item">
+                    <div class="cv-item-header">
+                        <span class="cv-item-title">BAK PSDM — Sistem Informasi Bintang Aktivis Kampus</span>
+                        <span class="cv-item-date">2026</span>
+                    </div>
+                    <p class="cv-item-subtitle">Organisasi | BEM KM FTI UNAND — Node.js, JavaScript, HTML/CSS</p>
+                    <p class="cv-item-desc">Sistem informasi pendaftaran, verifikasi berkas, penilaian semi-otomatis,
+                        dan auto-ranking Bintang Aktivis Kampus (BAK) Tingkat Fakultas Teknologi Informasi UNAND.</p>
+                </div>
+
+                <div class="cv-item">
+                    <div class="cv-item-header">
+                        <span class="cv-item-title">Toko Madu — Aplikasi E-Commerce &amp; Manajemen Produk</span>
+                        <span class="cv-item-date">2026</span>
+                    </div>
+                    <p class="cv-item-subtitle">Tugas Kuliah | Pemrograman Basis Data — PHP, CodeIgniter 4, MySQL</p>
+                    <p class="cv-item-desc">Aplikasi web e-commerce katalog produk madu berbasis CodeIgniter 4 lengkap
+                        dengan halaman detail produk, alur checkout, dan panel admin CRUD produk serta pesanan.</p>
                 </div>
 
                 <div class="cv-item">
@@ -437,23 +475,22 @@
 
             <!-- Keahlian -->
             <div class="cv-section">
-                <h2 class="cv-section-title">Keahlian</h2>
+                <h2 class="cv-section-title">05 / Keahlian</h2>
                 <div class="cv-skills-grid">
-                    <div class="cv-skill-item"><span class="cv-skill-dot"></span> HTML5 & CSS3 (Grid, Flexbox)</div>
-                    <div class="cv-skill-item"><span class="cv-skill-dot"></span> JavaScript (ES6+)</div>
-                    <div class="cv-skill-item"><span class="cv-skill-dot"></span> PHP & MySQL</div>
-                    <div class="cv-skill-item"><span class="cv-skill-dot"></span> Java (Greenfoot)</div>
-                    <div class="cv-skill-item"><span class="cv-skill-dot"></span> Object-Oriented Programming</div>
-                    <div class="cv-skill-item"><span class="cv-skill-dot"></span> System Analysis (RUP)</div>
-                    <div class="cv-skill-item"><span class="cv-skill-dot"></span> Data Mining (K-Means, Naive Bayes)
-                    </div>
-                    <div class="cv-skill-item"><span class="cv-skill-dot"></span> Git & GitHub</div>
+                    <div class="cv-skill-item">HTML5 &amp; CSS3 (Grid, Flexbox)</div>
+                    <div class="cv-skill-item">JavaScript (ES6+)</div>
+                    <div class="cv-skill-item">PHP &amp; MySQL</div>
+                    <div class="cv-skill-item">Java (Greenfoot)</div>
+                    <div class="cv-skill-item">Object-Oriented Programming</div>
+                    <div class="cv-skill-item">System Analysis (RUP)</div>
+                    <div class="cv-skill-item">Data Mining (K-Means, Naive Bayes)</div>
+                    <div class="cv-skill-item">Git &amp; GitHub</div>
                 </div>
             </div>
 
             <!-- Prestasi -->
             <div class="cv-section">
-                <h2 class="cv-section-title">Prestasi</h2>
+                <h2 class="cv-section-title">06 / Prestasi</h2>
                 <div class="cv-item">
                     <div class="cv-item-header">
                         <span class="cv-item-title">Awardee Beasiswa Bakti BCA</span>
